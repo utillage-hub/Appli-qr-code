@@ -1,5 +1,7 @@
-# tests
+# Essais
+- `node tests/vecteurs.js` : un contenu connu donne une matrice connue, dont les exemples des normes EAN et Data Matrix.
+- `python3 tests/relecture.py` : 449 codes relus par zxing-cpp.
+- `python3 tests/essai_ecran.py` : tous les usages à 320, 360, 390, 740 (couché) et 1280 px ; les PNG et PDF produits sont relus. Captures dans `tests/captures/` (non gardées).
 
-Vecteurs de test : un contenu connu doit donner une matrice connue, pour chaque type de code.
-
-*Vide pour l'instant.*
+Comparaison faite le 19/12/2026 : 319 QR identiques à `qrcode-generator` à masque égal, 49 sur 56 identiques à `segno` masque compris, 90 Data Matrix identiques à `bwip-js`.
+Non essayé : impression sur papier et lecture par un vrai téléphone.

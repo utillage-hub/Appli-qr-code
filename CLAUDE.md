@@ -17,13 +17,15 @@ des données inventées. Pas de vrai IBAN, pas de vrai contact.
   code trop dense pour la taille demandée.
 - La marge blanche autour du code n'est pas décorative : elle est obligatoire à la lecture.
 
-## À décider au démarrage
+## Travailler ici
 
-- La photo dans la fiche contact : intégrée ou en lien.
-- Taille des codes en millimètres, repères de découpe, formats de planches.
-- `utillage-hub/Appli-serveur-FTP` embarque déjà un encodeur QR pour son écran de connexion.
-  Soit il vient chercher celui-ci, soit il garde le sien : trancher pour ne pas entretenir
-  deux copies.
+- Modifier `src/` et `lecteur/adaptateur.js`, jamais `dist/` ni `demo/index.html` : lancer `python3 outils/construire.py`.
+- Après chaque changement : les trois essais de `tests/README.md`. Si un vecteur change, comprendre pourquoi avant de le relever de nouveau.
+- Data Matrix 144 × 144 est écarté exprès : les logiciels n'entrelacent pas tous cette taille de la même façon.
+
+## Reste à trancher
+
+- `utillage-hub/Appli-serveur-FTP` et la Caisse ont chacun un petit encodeur QR : les remplacer par celui-ci à leur prochaine version.
 
 ## Règles communes à tous les modules
 

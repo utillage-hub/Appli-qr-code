@@ -1,0 +1,86 @@
+[
+ {
+  "type": "qr",
+  "texte": "HELLO WORLD",
+  "taille": "21x21",
+  "empreinte": "dec4165b6576279eddae6126"
+ },
+ {
+  "type": "qr",
+  "texte": "01234567",
+  "taille": "21x21",
+  "empreinte": "c10ffc610c41f754911d9d05"
+ },
+ {
+  "type": "qr",
+  "texte": "PIÈCE 0042 · lot 7",
+  "taille": "29x29",
+  "empreinte": "e3cc81a5b85cb197162cecbc"
+ },
+ {
+  "type": "qr",
+  "texte": "utillage:piece/A15-0042?d=Bride+tourn%C3",
+  "taille": "37x37",
+  "empreinte": "2e6cdb57f04bf18c2c438ea7"
+ },
+ {
+  "type": "qr",
+  "texte": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "taille": "117x117",
+  "empreinte": "ac62cc53389eb9cedcc2b1b1"
+ },
+ {
+  "type": "datamatrix",
+  "texte": "123456",
+  "taille": "10x10",
+  "empreinte": "46fd3292bb0b35a09cc95578"
+ },
+ {
+  "type": "datamatrix",
+  "texte": "A15-0042",
+  "taille": "12x12",
+  "empreinte": "871587498bedd3a788e01a84"
+ },
+ {
+  "type": "datamatrix",
+  "texte": "Pièce Ø 120",
+  "taille": "16x16",
+  "empreinte": "a6b069d3149438e7482975f0"
+ },
+ {
+  "type": "datamatrix",
+  "texte": "LOT LOT LOT LOT LOT LOT LOT LOT LOT LOT ",
+  "taille": "48x48",
+  "empreinte": "882bc4ba8b0a34e85f415a98"
+ },
+ {
+  "type": "code128",
+  "texte": "A15-0042",
+  "taille": 112,
+  "empreinte": "29391c2d410a798411fb5853"
+ },
+ {
+  "type": "code128",
+  "texte": "0123456789",
+  "taille": 90,
+  "empreinte": "1c1af1f3404d03f19efe1c98"
+ },
+ {
+  "type": "code128",
+  "texte": "Lot 42 / b",
+  "taille": 145,
+  "empreinte": "1d37dc4034e36b570e9265f9"
+ },
+ {
+  "type": "ean13",
+  "texte": "376000000001",
+  "taille": 95,
+  "empreinte": "7be7c0a4a0c4f4f1c232b43b"
+ },
+ {
+  "type": "ean13",
+  "texte": "4006381333931",
+  "taille": 95,
+  "empreinte": "ac4eb5eb89cc0156d746c8a1"
+ }
+]
