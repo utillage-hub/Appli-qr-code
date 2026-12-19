@@ -28,6 +28,7 @@
 .cq-avis{border-left:4px solid var(--cq-mal);background:var(--cq-champ);padding:9px 12px;margin:0 0 10px;font-size:15px;border-radius:0 8px 8px 0}
 .cq-avis b{display:block}
 .cq-sorties{display:grid;grid-template-columns:repeat(2,1fr);grid-gap:8px;margin:0 0 16px}
+.cq-sorties button:first-child:nth-last-child(odd){grid-column:1/-1}
 .cq .cq-b{min-height:48px;border-radius:10px;border:1px solid var(--cq-trait);background:var(--cq-carte);font-weight:600;font-size:15px;padding:0 12px;text-align:center}
 .cq .cq-b.cq-p{background:var(--cq-acc);border-color:var(--cq-acc);color:var(--cq-sur)}.cq .cq-b:disabled{opacity:.45}.cq .cq-plein{width:100%;margin:0 0 12px}
 .cq details{border-top:1px solid var(--cq-trait);margin:0 0 12px}.cq summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none}
@@ -67,7 +68,7 @@
       lire: k => { try { return localStorage.getItem('codes.' + k); } catch (e) { return null; } },
       ecrire: (k, v) => { try { localStorage.setItem('codes.' + k, v); return true; } catch (e) { return false; } },
       fichier: (nom, mime, oct) => { const u = URL.createObjectURL(new Blob([oct], { type: mime })), a = document.createElement('a'); a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); return nom + ' enregistré'; },
-      copier: t => navigator.clipboard.writeText(t), ouvrir: u => { window.open(u, '_blank', 'noopener'); }, lecteur: null, copierImage: null, imprimer: null, ouvrirRef: null, exemple: null
+      copier: t => navigator.clipboard.writeText(t), ouvrir: u => { window.open(u, '_blank', 'noopener'); }, lecteur: null, copierImage: null, imprimer: null, partager: null, ouvrirRef: null, exemple: null
     }, hote || {});
     const lireJ = (k, d) => { try { const v = JSON.parse(H.lire(k)); return v == null ? d : v; } catch (e) { return d; } }, ecrireJ = (k, v) => H.ecrire(k, JSON.stringify(v));
     const DEFAUT = { contenu: 'texte', valeurs: {}, sorte: 'qr', niveau: 'H', largeur: '30', hauteur: '12', leg: 'auto', legende: '', couleur: '#000000', fond: '#ffffff', logo: '', logoPart: 20 };
@@ -98,7 +99,7 @@
       return '<div class="cq-deux"><div><div class="cq-types" role="group" aria-label="Contenu du code">' + ordonnes().map(x => '<button type="button" data-type="' + x.id + '" aria-pressed="' + (x.id === D.contenu) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICO[x.id] + '"/></svg>' + e(x.nom) + '</button>').join('') + '</div>'
         + '<div data-form>' + (D.sorte === 'ean13' ? champ({ id: 't', nom: 'Numéro : 12 ou 13 chiffres', mode: 'numeric', ex: '376000000001' }, D.valeurs.t) : c.champs.map(x => champ(x, D.valeurs[x.id])).join('')) + '</div></div>'
         + '<div class="cq-droite">' + seg('sorte', SORTES, D.sorte, impossible) + '<div class="cq-vue"></div><div class="cq-fiche"></div><div data-avis></div><div class="cq-sorties" data-sorties>'
-        + '<button type="button" class="cq-b cq-p" data-s="png">Image</button><button type="button" class="cq-b" data-s="pdf">PDF</button><button type="button" class="cq-b" data-s="svg">SVG</button><button type="button" class="cq-b" data-s="copier">Copier</button>' + (H.imprimer ? '<button type="button" class="cq-b" data-s="imprimer">Imprimer</button>' : '') + '</div>'
+        + '<button type="button" class="cq-b cq-p" data-s="png">Image</button><button type="button" class="cq-b" data-s="pdf">PDF</button><button type="button" class="cq-b" data-s="svg">SVG</button><button type="button" class="cq-b" data-s="copier">Copier</button>' + (H.partager ? '<button type="button" class="cq-b" data-s="partager">Partager</button>' : '') + (H.imprimer ? '<button type="button" class="cq-b" data-s="imprimer">Imprimer</button>' : '') + '</div>'
         + '<details data-reg' + (vueFaire.ouvert ? ' open' : '') + '><summary>Taille et habillage</summary><div class="cq-rang"><label class="cq-c"><span>Largeur en mm</span><input type="text" inputmode="decimal" data-d="largeur" value="' + e(D.largeur) + '"></label>' + (barre ? '<label class="cq-c"><span>Hauteur en mm</span><input type="text" inputmode="decimal" data-d="hauteur" value="' + e(D.hauteur) + '"></label>' : '') + '</div>'
         + (D.sorte === 'qr' ? (c.max ? '<small style="margin-bottom:12px">Correction moyenne (M), imposée par la norme du virement.</small>' : '<label class="cq-c" style="margin-bottom:4px"><span>Correction : part du code qui peut être abîmée</span></label>' + seg('niveau', [['L', '7 %'], ['M', '15 %'], ['Q', '25 %'], ['H', '30 %']], D.niveau)) : '')
         + (D.sorte === 'ean13' ? '' : '<label class="cq-c" style="margin-bottom:4px"><span>Texte sous le code</span></label>' + seg('leg', [['auto', 'Automatique'], ['perso', 'Le mien'], ['non', 'Aucun']], D.leg) + (D.leg === 'perso' ? '<label class="cq-c"><span>Mon texte</span><textarea rows="2" data-d="legende">' + e(D.legende) + '</textarea></label>' : ''))
@@ -128,7 +129,7 @@
         else if (quoi === 'pdf') { const p = plan(code, o); if (o.logo) info('Le PDF sort sans le logo. Pour le garder, prends l\'image ou le SVG.'); m = await H.fichier(nomFic(D, 'pdf'), 'application/pdf', Codes.pdf([{ code, options: o }], { page: [p.L + 2, p.H + 2], cols: 1, ligs: 1, larg: p.L + 2, haut: p.H + 2, gauche: 0, haute: 0, pasX: 0, pasY: 0 })); if (o.logo) m = ''; }
         else { const c = await Codes.canvas(code, o, 1200), b = await bytesPng(c);
           if (quoi === 'copier') { if (H.copierImage) m = await H.copierImage(b[0]) || 'Image copiée'; else if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b[1] })]); m = 'Image copiée'; } else { await H.copier(code.contenu); m = 'Texte du code copié (ce téléphone ne copie pas les images)'; } }
-          else if (quoi === 'imprimer') m = await H.imprimer(b[0], plan(code, o)); else m = await H.fichier(nomFic(D, 'png'), 'image/png', b[0]); }
+          else if (quoi === 'partager') m = await H.partager(nomFic(D, 'png'), 'image/png', b[0]); else if (quoi === 'imprimer') m = await H.imprimer(b[0], plan(code, o)); else m = await H.fichier(nomFic(D, 'png'), 'image/png', b[0]); }
         garder(idOuvert); idOuvert = null; if (m) info(m);
       } catch (x) { info(x instanceof ErreurCode ? x.message : 'Impossible : ' + (x && x.message || x)); }
     }
@@ -217,8 +218,8 @@
     let pris = null, min = 0, x0 = 0, y0 = 0, cible = null;
     const fin = ok => { clearTimeout(min); if (pris) { if (ok && cible && cible !== pris) { const l = ordonnes().map(c => c.id).filter(i => i !== pris.dataset.type); l.splice(l.indexOf(cible.dataset.type), 0, pris.dataset.type); ordre = l; ecrireJ('ordre', ordre); dessiner(); } else { pris.classList.remove('cq-pris'); if (cible) cible.classList.remove('cq-cible'); } debut = Date.now(); } pris = cible = null; };
     R.addEventListener('pointerdown', v => { const b = v.target.closest('[data-type]'); if (!b) return; x0 = v.clientX; y0 = v.clientY; min = setTimeout(() => { pris = b; b.classList.add('cq-pris'); if (navigator.vibrate) navigator.vibrate(15); }, 450); });
-    document.addEventListener('pointermove', v => { if (!pris) { if (Math.abs(v.clientX - x0) + Math.abs(v.clientY - y0) > 10) clearTimeout(min); return; } const a = document.elementFromPoint(v.clientX, v.clientY), b = a && a.closest('[data-type]'); if (b !== cible) { if (cible) cible.classList.remove('cq-cible'); cible = b; if (b && b !== pris) b.classList.add('cq-cible'); } });
-    document.addEventListener('pointerup', () => fin(true)); document.addEventListener('pointercancel', () => fin(false));
+    const bouge = v => { if (!R.isConnected) { document.removeEventListener('pointermove', bouge); document.removeEventListener('pointerup', leve); document.removeEventListener('pointercancel', annule); return; } if (!pris) { if (Math.abs(v.clientX - x0) + Math.abs(v.clientY - y0) > 10) clearTimeout(min); return; } const a = document.elementFromPoint(v.clientX, v.clientY), b = a && a.closest('[data-type]'); if (b !== cible) { if (cible) cible.classList.remove('cq-cible'); cible = b; if (b && b !== pris) b.classList.add('cq-cible'); } }, leve = () => fin(true), annule = () => fin(false);   // se retirent seuls quand l'hôte enlève l'écran
+    document.addEventListener('pointermove', bouge); document.addEventListener('pointerup', leve); document.addEventListener('pointercancel', annule);
     R.addEventListener('touchmove', v => { if (pris) v.preventDefault(); }, { passive: false }); R.addEventListener('contextmenu', v => { if (v.target.closest('[data-type]')) v.preventDefault(); });
     dessiner();
     return { aller: o => { ong = o; dessiner(); }, ouvrir: (contenu, valeurs, sorte) => { D = Object.assign({}, D, { contenu, valeurs: valeurs || {}, sorte: sorte || 'qr' }); ong = 'faire'; dessiner(); }, lu: (texte, format) => { lu = { texte, format, r: Codes.reconnaitre(texte) }; ong = 'lire'; dessiner(); }, onglet: () => ong, etat: () => ({ onglet: ong, contenu: D.contenu, sorte: D.sorte, niveau: D.niveau, largeur: D.largeur }) };

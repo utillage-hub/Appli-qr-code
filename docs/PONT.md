@@ -6,6 +6,7 @@ Deux noms : `Codes` et `CodesLecteur`. Casser ce contrat = version majeure.
 const ecran = Codes.monter(element, {
   lire: cle => …, ecrire: (cle, texte) => true,     // mémoire ; ecrire rend false si elle est pleine
   fichier: (nom, mime, octets) => message,          // enregistrer ou partager ; peut rendre une promesse
+  partager: (nom, mime, octets) => …,               // fait apparaître le bouton Partager
   copier: texte => …, copierImage: octetsPng => …,
   ouvrir: adresse => …,                             // http, tel, mailto, geo
   ouvrirRef: texte => …,                            // « utillage:… » lu : ouvrir la fiche
