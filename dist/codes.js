@@ -363,7 +363,7 @@ var Codes = (function () {
 .cq button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cq button:focus,.cq input:focus,.cq textarea:focus,.cq select:focus{outline:2px solid var(--cq-acc);outline-offset:1px}
 .cq-ong{display:flex;border-bottom:1px solid var(--cq-trait);margin-bottom:14px}
-.cq .cq-ong button{flex:1 1 auto;min-height:46px;padding:0 4px;font-weight:600;font-size:15px;color:var(--cq-doux);border-bottom:3px solid transparent}
+.cq .cq-ong button{flex:1 1 auto;min-width:44px;min-height:46px;padding:0 4px;font-weight:600;font-size:15px;color:var(--cq-doux);border-bottom:3px solid transparent}
 .cq .cq-ong button[aria-selected=true]{color:var(--cq-fg);border-color:var(--cq-acc)}
 .cq-deux{display:block}
 .cq-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-gap:6px;margin:0 0 14px}
@@ -377,7 +377,7 @@ var Codes = (function () {
 .cq textarea{min-height:74px;resize:vertical}.cq small{display:block;font-size:13px;color:var(--cq-doux);margin-top:4px}
 .cq-case{display:flex;align-items:center;min-height:44px;margin:0 0 8px}.cq-case input{accent-color:var(--cq-acc);width:22px;height:22px;margin:0 10px 0 0;flex:none}
 .cq-seg{display:flex;border:1px solid var(--cq-trait);border-radius:10px;overflow:hidden;margin:0 0 12px}
-.cq .cq-seg button{flex:1 1 auto;min-width:44px;min-height:44px;font-size:14px;padding:0 4px;border-left:1px solid var(--cq-trait)}.cq .cq-seg button:first-child{border-left:0}
+.cq .cq-seg button{flex:1 1 auto;min-width:44px;min-height:44px;font-size:13.5px;padding:0 3px;line-height:1.1;border-left:1px solid var(--cq-trait)}.cq .cq-seg button:first-child{border-left:0}
 .cq .cq-seg button[aria-pressed=true]{background:var(--cq-fg);color:var(--cq-carte);font-weight:700}
 .cq .cq-seg button:disabled{opacity:.4;text-decoration:line-through}
 .cq-vue{background:#fff;border:1px solid var(--cq-trait);border-radius:12px;padding:10px;text-align:center;margin:0 0 10px;min-height:150px;display:flex;align-items:center;justify-content:center;color:#5d5754}
