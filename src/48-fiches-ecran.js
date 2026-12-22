@@ -50,7 +50,7 @@
     const date = () => new Date().toISOString();
     /* Réseau : le pont de l'appli lit toutes les pages (pas de blocage entre sites) ; sinon le navigateur, pour les services qui l'acceptent. */
     const web = {
-      texte: async u => { if (H.lireWeb) { const r = await H.lireWeb(u); if (!r.ok) throw new Error(r.message || 'page illisible'); return r.texte; } const r = await fetch(u, { credentials: 'omit' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); },
+      texte: async u => { if (H.lireWeb) { const r = await H.lireWeb(u); if (!r.ok) throw new Error(r.message || 'page illisible'); return r.texte; } let r; try { r = await fetch(u, { credentials: 'omit' }); } catch (x) { throw new Error(navigator.onLine === false ? 'pas de connexion Internet' : 'recherche bloquée dans cette page, elle marche dans l\'appli'); } if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); },
       json: async u => { const t = await web.texte(u); try { return JSON.parse(t); } catch (x) { throw new Error('réponse illisible'); } },
       suivre: async u => { if (!H.lireWeb) return null; const r = await H.lireWeb(u, { suivre: true }); return r.url || null; }
     };
