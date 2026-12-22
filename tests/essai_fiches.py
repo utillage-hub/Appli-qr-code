@@ -14,7 +14,7 @@ def ok(nom, c, d=''):
 # capture inventée
 pol = [os.path.join(r, f) for r, _, fs in os.walk('/usr/share/fonts') for f in fs if f == 'DejaVuSans.ttf'][0]
 im = Image.new('RGB', (1080, 1500), 'white'); d = ImageDraw.Draw(im); y = 120
-for l in ['Demande de devis', '', 'Bonjour,', 'Pouvez-vous nous chiffrer 200 supports ?', '', 'Cordialement,', '', 'Camille Exemple', 'Responsable des achats', 'ATELIER DÉMO SAS', '12 rue des Lilas', '91000 Évry-Courcouronnes', 'Standard : 01 60 00 00 00', 'Mobile : 06 12 34 56 78', 'camille.exemple@atelier-demo.fr', 'www.atelier-demo.fr']:
+for l in ['Demande de devis', '', 'Bonjour,', 'Pouvez-vous nous chiffrer 200 supports ?', '', 'Cordialement,', '', 'Juliette Exemple', 'Responsable des achats', 'ATELIER DÉMO SAS', '12 rue des Lilas', '91000 Évry-Courcouronnes', 'Standard : 01 60 00 00 00', 'Mobile : 06 12 34 56 78', 'juliette.exemple@atelier-demo.fr', 'www.atelier-demo.fr']:
     d.text((40, y), l, font=ImageFont.truetype(pol, 40), fill=(30, 30, 30)); y += 64
 im.save(f'{T}/capture.png')
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=f'{R}/demo')); srv.RequestHandlerClass.log_message = lambda *a: None
@@ -29,9 +29,9 @@ with sync_playwright() as p:
         vu = lambda n: (mauvais.extend(n + ' ' + m for m in g.evaluate(DEBORDE)), g.screenshot(path=f'{CAP}/{w}-fiche-{n}.png', full_page=True))
         g.click('[data-ong=fiches]'); vu('vide'); g.click('[data-f=nouvelle]'); vu('nouvelle')
         g.set_input_files('[data-fcapture]', f'{T}/capture.png'); g.wait_for_selector('.cf-trouve', timeout=90000); t = g.inner_text('.cf-trouve')
-        ok(f'{w} : capture lue', all(x in t for x in ['Camille EXEMPLE', 'Responsable des achats', '01 60 00 00 00', '06 12 34 56 78', 'camille.exemple@atelier-demo.fr', '91000']), t[:300]); vu('trouve')
+        ok(f'{w} : capture lue', all(x in t for x in ['Juliette EXEMPLE', 'Responsable des achats', '01 60 00 00 00', '06 12 34 56 78', 'juliette.exemple@atelier-demo.fr', '91000']), t[:300]); vu('trouve')
         g.click('[data-f=prendre]')
-        ok(f'{w} : étiquettes', g.input_value('[data-c="tels.0.qui"]') == 'Standard' and g.input_value('[data-c="tels.1.qui"]') == 'Camille EXEMPLE')
+        ok(f'{w} : étiquettes', g.input_value('[data-c="tels.0.qui"]') == 'Standard' and g.input_value('[data-c="tels.1.qui"]') == 'Juliette EXEMPLE')
         # compléter à la main
         g.click('[data-bloc=pers] [data-ajout=personnes]'); g.fill('[data-c="personnes.1.prenom"]', 'jean-pierre'); g.fill('[data-c="personnes.1.nom"]', 'martin'); g.locator('[data-c="personnes.1.nom"]').blur(); g.fill('[data-c="personnes.1.fonction"]', 'Chef d\'atelier'); g.fill('[data-c="personnes.0.interets"]', 'pêche, Formule 1')
         ok(f'{w} : Prénom NOM', g.input_value('[data-c="personnes.1.prenom"]') == 'Jean-Pierre' and g.input_value('[data-c="personnes.1.nom"]') == 'MARTIN')
@@ -56,7 +56,7 @@ with sync_playwright() as p:
         # fichiers
         with g.expect_download() as dl: g.click('[data-f=csv]')
         f = f'{T}/{w}.csv'; dl.value.save_as(f); r = list(csv.DictReader(io.open(f, encoding='utf-8-sig')))[0]
-        ok(f'{w} : fichier Google', r['First Name'] == 'Jean-Pierre' and r['Last Name'] == 'MARTIN' and r['Phone 1 - Label'] == 'Standard' and r['Phone 2 - Label'] == 'Camille EXEMPLE' and r['Phone 2 - Value'] == '+33 6 12 34 56 78' and '⚙️ Parc Machines' in r['Notes'] and r['Custom Field 1 - Label'] == 'N° TVA' and r['Custom Field 1 - Value'] == 'FR44732829320' and r['Custom Field 3 - Label'] == 'Rencontre', {k: v for k, v in r.items() if v and 'Notes' not in k})
+        ok(f'{w} : fichier Google', r['First Name'] == 'Jean-Pierre' and r['Last Name'] == 'MARTIN' and r['Phone 1 - Label'] == 'Standard' and r['Phone 2 - Label'] == 'Juliette EXEMPLE' and r['Phone 2 - Value'] == '+33 6 12 34 56 78' and '⚙️ Parc Machines' in r['Notes'] and r['Custom Field 1 - Label'] == 'N° TVA' and r['Custom Field 1 - Value'] == 'FR44732829320' and r['Custom Field 3 - Label'] == 'Rencontre', {k: v for k, v in r.items() if v and 'Notes' not in k})
         with g.expect_download() as dl: g.click('[data-f=vcf]')
         v = open(dl.value.path(), encoding='utf-8', newline='').read(); ok(f'{w} : vCard', 'item1.X-ABLabel:Standard' in v and 'NOTE:🕵️ Contacts' in v and '\r\n' in v, v[:400])
         # QR de la fiche
