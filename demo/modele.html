@@ -11,6 +11,6 @@ main{max-width:1000px;margin:0 auto;padding:8px 14px 90px}
 <script>/*CODES*/</script>
 <script>/*DEBOGAGE*/</script>
 <script>
-var ecran = Codes.monter(document.getElementById('codes'), { lecteur: CodesLecteur.lire });
+var ecran = Codes.monter(document.getElementById('codes'), { lecteur: CodesLecteur.lire, ocr: Codes.lecteurTexte('ocr/') });
 if (typeof Debogage !== 'undefined') Debogage.init({ projet: 'Codes', version: '{{VERSION}}', ecran: function () { return 'Codes › ' + ecran.onglet(); }, etat: function () { return ecran.etat(); } });
 </script></body></html>

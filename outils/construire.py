@@ -9,4 +9,7 @@ modele = open(f'{R}/demo/modele.html').read()
 lib = '/* Lecture : ZXing pour JavaScript 0.23.0, licence Apache 2.0, voir docs/LICENCES-TIERCES.md */\n' + open(f'{R}/lecteur/zxing.min.js').read().strip() + '\n' + open(f'{R}/lecteur/adaptateur.js').read()
 open(f'{R}/dist/lecteur.js', 'w').write(lib); deb = open(f'{R}/demo/debogage.js').read() if os.path.exists(f'{R}/demo/debogage.js') else ''
 page = modele.replace('/*CODES*/', js.replace('</script', '<\\/script')).replace('/*LECTEUR*/', lib.replace('</script', '<\\/script')).replace('/*DEBOGAGE*/', deb.replace('</script', '<\\/script')).replace('{{VERSION}}', V)
-open(f'{R}/demo/index.html', 'w').write(page); print('dist/codes.js', len(js) // 1024, 'Ko ; demo', len(page) // 1024, 'Ko')
+open(f'{R}/demo/index.html', 'w').write(page); import shutil
+for d in (f'{R}/dist/ocr', f'{R}/demo/ocr'):
+    shutil.rmtree(d, ignore_errors=True); shutil.copytree(f'{R}/lecteur/ocr', d)
+print('dist/codes.js', len(js) // 1024, 'Ko ; demo', len(page) // 1024, 'Ko')

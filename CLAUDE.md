@@ -23,6 +23,16 @@ des données inventées. Pas de vrai IBAN, pas de vrai contact.
 - Après chaque changement : les trois essais de `tests/README.md`. Si un vecteur change, comprendre pourquoi avant de le relever de nouveau.
 - Data Matrix 144 × 144 est écarté exprès : les logiciels n'entrelacent pas tous cette taille de la même façon.
 
+## Fiches contacts
+
+- **Rien de payant, aucune clé** : registre des entreprises et Base Adresse Nationale de l'État, OpenStreetMap, le site
+  de la société. Pas de Pappers ni de societe.com (pages payantes ou interdites à la lecture automatique) : la fiche
+  donne seulement leurs liens. Google ne donne ni téléphone ni site gratuitement ; LinkedIn ne s'ouvre pas sans compte :
+  on lit le lien, et une capture d'écran pour le reste.
+- La trame de la note est fixée par l'utilisateur (22/12) : 🕵️ Contacts, rencontre, donné par, 🗂️ Infos société,
+  🛒 Secteur d'activité, ⚙️ Parc Machines, notes, création et imports. Pas d'autre émoticône. Noms en « Prénom NOM ».
+- Aucune vraie personne ni vraie société dans les essais, sauf les sociétés publiques interrogées en direct par `--reseau`.
+
 ## Reste à trancher
 
 - `utillage-hub/Appli-serveur-FTP` et la Caisse ont chacun un petit encodeur QR : les remplacer par celui-ci à leur prochaine version.

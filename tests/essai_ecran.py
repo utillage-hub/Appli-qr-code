@@ -14,7 +14,7 @@ DEBORDE = """()=>{const w=innerWidth,o=[];document.querySelectorAll('.cq *').for
  if((e.tagName==='BUTTON'||e.tagName==='SELECT')&&(r.height<43.5||r.width<43.5))o.push('petit '+(e.textContent||e.tagName).slice(0,20)+' '+Math.round(r.width)+'x'+Math.round(r.height));
  if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+1&&!e.querySelector('b'))o.push('coupé '+e.textContent.slice(0,20))});if(document.documentElement.scrollWidth>w)o.push('page large');return o}"""
 CAS = [('texte', {'t': 'PIÈCE 0042 · lot 7'}), ('url', {'u': 'exemple.fr/notice?x=1&y=2'}), ('ref', {'r': 'A15-0042', 'd': 'Bride tournée Ø 120'}), ('wifi', {'s': 'Atelier;1', 'p': 'clé "test"'}),
-       ('contact', {'p': 'Camille', 'n': 'Exemple', 'o': 'Atelier Démo', 'tel': '06 00 00 00 00\n01 00 00 00 00', 'mail': 'camille@exemple.fr', 'adr': '12 rue des Lilas, 91000 Évry'}), ('tel', {'n': '01 00 00 00 00'}), ('sms', {'n': '0600000000', 'm': 'Arrivé'}), ('mail', {'a': 'a@exemple.fr', 's': 'Été'}),
+       ('tel', {'n': '01 00 00 00 00'}), ('sms', {'n': '0600000000', 'm': 'Arrivé'}), ('mail', {'a': 'a@exemple.fr', 's': 'Été'}),
        ('geo', {'la': '48,6367', 'lo': '2,2453'}), ('agenda', {'t': 'Contrôle grue', 'd': '2027-01-12T08:00', 'f': '2027-01-12T09:30'}), ('sepa', {'n': 'Atelier Démo', 'i': 'FR76 3000 6000 0112 3456 7890 189', 'm': '12,50', 'r': 'Facture 1'})]
 with sync_playwright() as p:
     nav = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
@@ -29,10 +29,10 @@ with sync_playwright() as p:
             g.locator(f'[data-type={t}]').click()
             for k, x in v.items(): g.locator(f'[data-k={k}]').fill(x)
             g.locator(f'[data-k={list(v)[-1]}]').blur(); mauvais += [t + ' ' + m for m in g.evaluate(DEBORDE)]
-            if w == 360 or t == 'contact':
+            if w == 360 or t == 'wifi':
                 f, n = telecharge('[data-s=png]', t + '.png'); att = g.evaluate('([t])=>{const v={};document.querySelectorAll("[data-k]").forEach(e=>v[e.dataset.k]=e.type==="checkbox"?e.checked:e.value);return Codes.contenu(t).faire(v)}', [t]); r = lu(Image.open(f))
                 if not r or r[0][1].replace('\r', '') != att: nonlu.append((t, r, att))
-            if w in (320, 1280) and t in ('contact', 'ref', 'wifi'): g.screenshot(path=f'{CAP}/{w}-{t}.png', full_page=True)
+            if w in (320, 1280) and t in ('ref', 'wifi'): g.screenshot(path=f'{CAP}/{w}-{t}.png', full_page=True)
         ok(f'{w} : rien ne sort de l\'écran, cibles de 44 px', not mauvais, mauvais[:6]); ok(f'{w} : images relues', not nonlu, nonlu[:2])
         g.locator('[data-type=ref]').click()
         for s in ('datamatrix', 'code128', 'qr'):
@@ -50,8 +50,8 @@ with sync_playwright() as p:
         ok(f'{w} : 4 étiquettes comptées', '4 étiquettes sur 1 page' in g.locator('[data-bilan] .cq-fiche').inner_text(), g.locator('[data-bilan] .cq-fiche').inner_text()); mauvais = g.evaluate(DEBORDE); ok(f'{w} : série sans débordement', not mauvais, mauvais[:5]); g.screenshot(path=f'{CAP}/{w}-serie.png', full_page=True)
         f, _ = telecharge('[data-planche]', 'planche.pdf'); subprocess.run(['pdftoppm', '-r', '300', '-png', '-singlefile', f, f[:-4]], check=True); im = Image.open(f[:-4] + '.png'); r = sorted(x[1] for x in lu(im)); ok(f'{w} : planche relue, A4', r == ['A15-0042', 'A15-0042', 'A15-0043', 'BENNE-07'] and abs(im.width - 2480) < 4, (r, im.size))
         # lire
-        g.locator('[data-ong=lire]').click(); g.locator('[data-fl="2"]').set_input_files(f'{T}/{w}-contact.png'); g.wait_for_selector('.cq-res', timeout=20000); t = g.locator('.cq-res').inner_text(); ok(f'{w} : contact lu', 'Camille Exemple' in t, t); mauvais = g.evaluate(DEBORDE); ok(f'{w} : lecture sans débordement', not mauvais, mauvais[:5]); g.screenshot(path=f'{CAP}/{w}-lire.png', full_page=True)
-        g.locator('[data-lr]').click(); ok(f'{w} : code repris', g.locator('[data-k=t]').input_value().startswith('BEGIN:VCARD'))
+        g.locator('[data-ong=lire]').click(); g.locator('[data-fl="2"]').set_input_files(f'{T}/{w}-wifi.png'); g.wait_for_selector('.cq-res', timeout=20000); t = g.locator('.cq-res').inner_text(); ok(f'{w} : Wi-Fi lu', 'Atelier;1' in t, t); mauvais = g.evaluate(DEBORDE); ok(f'{w} : lecture sans débordement', not mauvais, mauvais[:5]); g.screenshot(path=f'{CAP}/{w}-lire.png', full_page=True)
+        g.locator('[data-lr]').click(); ok(f'{w} : code repris', g.locator('[data-k=t]').input_value().startswith('WIFI:'))
         # historique
         g.locator('[data-ong=histo]').click(); n = g.locator('.cq-l li').count(); mauvais = g.evaluate(DEBORDE); ok(f'{w} : historique ({n}) sans débordement', n >= 4 and not mauvais, mauvais[:5]); g.screenshot(path=f'{CAP}/{w}-historique.png', full_page=False)
         g.locator('[data-hx]').first.click(); m = g.locator('.cq-l li').count(); g.locator('.cq-info button').click(); ok(f'{w} : retirer puis annuler', m == n - 1 and g.locator('.cq-l li').count() == n)
