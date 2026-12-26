@@ -22,6 +22,7 @@ with sync_playwright() as p:
         c = nav.new_context(viewport={'width': w, 'height': h}, is_mobile=w < 900, has_touch=w < 900, device_scale_factor=2 if w < 900 else 1, accept_downloads=True); g = c.new_page(); err = []
         g.on('pageerror', lambda e: err.append(str(e))); g.goto('file://' + R + '/demo/index.html'); g.add_style_tag(content='[data-outil-debogage]{display:none!important}')
         def telecharge(bouton, nom):
+            if not g.locator(bouton).is_visible(): g.locator('[data-enr]').click()   # les formats sont derrière « Enregistrer »
             with g.expect_download() as d: g.locator(bouton).click()
             f = f'{T}/{w}-{nom}'; d.value.save_as(f); return f, d.value.suggested_filename
         mauvais = []; nonlu = []
@@ -51,7 +52,7 @@ with sync_playwright() as p:
         f, _ = telecharge('[data-planche]', 'planche.pdf'); subprocess.run(['pdftoppm', '-r', '300', '-png', '-singlefile', f, f[:-4]], check=True); im = Image.open(f[:-4] + '.png'); r = sorted(x[1] for x in lu(im)); ok(f'{w} : planche relue, A4', r == ['A15-0042', 'A15-0042', 'A15-0043', 'BENNE-07'] and abs(im.width - 2480) < 4, (r, im.size))
         # lire
         g.locator('[data-ong=lire]').click(); g.locator('[data-fl="2"]').set_input_files(f'{T}/{w}-wifi.png'); g.wait_for_selector('.cq-res', timeout=20000); t = g.locator('.cq-res').inner_text(); ok(f'{w} : Wi-Fi lu', 'Atelier;1' in t, t); mauvais = g.evaluate(DEBORDE); ok(f'{w} : lecture sans débordement', not mauvais, mauvais[:5]); g.screenshot(path=f'{CAP}/{w}-lire.png', full_page=True)
-        g.locator('[data-lr]').click(); ok(f'{w} : code repris', g.locator('[data-k=t]').input_value().startswith('WIFI:'))
+        g.locator('[data-lr]').first.click(); ok(f'{w} : code repris', 'WIFI:' in g.evaluate('[...document.querySelectorAll("[data-k]")].map(e=>e.value).join("|")') or 'Atelier' in g.evaluate('[...document.querySelectorAll("[data-k]")].map(e=>e.value).join("|")'))
         # historique
         g.locator('[data-ong=histo]').click(); n = g.locator('.cq-l li').count(); mauvais = g.evaluate(DEBORDE); ok(f'{w} : historique ({n}) sans débordement', n >= 4 and not mauvais, mauvais[:5]); g.screenshot(path=f'{CAP}/{w}-historique.png', full_page=False)
         g.locator('[data-hx]').first.click(); m = g.locator('.cq-l li').count(); g.locator('.cq-info button').click(); ok(f'{w} : retirer puis annuler', m == n - 1 and g.locator('.cq-l li').count() == n)

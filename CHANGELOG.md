@@ -1,5 +1,15 @@
 # Historique
 
+## 0.4.0 — 26/12/2026
+- **Enregistrer** : PNG, JPEG, WebP, BMP, SVG, PDF et **DXF** (en millimètres, pour la découpe).
+- **Pochoir** : chaque îlot est retenu par des ponts, la plaque reste en un seul morceau. Deux épaisseurs de pont.
+  50 pochoirs essayés : tous d'un seul tenant et relus une fois peints. Pas encore découpés en vrai.
+- **Lire** : l'appareil photo ne s'ouvre plus seul (il se rouvrait en revenant en arrière). Un gros bouton en haut. L'image se
+  fige une seconde sur le code lu.
+- Après lecture : ouvrir, copier, partager, enregistrer en texte, reproduire à l'identique, modifier.
+- « Pas encore de code » dit ce qui manque et à quoi sert le code choisi (EAN-13 surtout).
+- Hôte : `partagerTexte(texte)`, facultatif. `Codes.dernierLu`, `Codes.pochoir`, `Codes.dxf`, `Codes.bmp`, `Codes.decomposer`.
+
 ## 0.3.0 — 26/12/2026
 - **Lire : l'appareil photo s'ouvre tout seul et lit en continu.** Plus de photo à prendre. Lampe si le téléphone la propose,
   mise au point continue, vibration à la lecture, « Lire un autre code ». Une image enregistrée se lit toujours.

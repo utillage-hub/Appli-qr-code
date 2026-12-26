@@ -45,7 +45,11 @@
 .cq-res p{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word}
 .cq-cam{position:relative;border-radius:20px;overflow:hidden;background:#17181b;margin-bottom:12px}.cq-cam[hidden]{display:none}.cq-cam video{display:block;width:100%;height:62vh;max-height:560px;object-fit:cover}
 .cq-vise{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}.cq-vise i{width:230px;height:230px;border-radius:24px;box-shadow:0 0 0 999px rgba(10,8,12,.42),inset 0 0 0 4px #ffb384}
-.cq-cam p{position:absolute;left:12px;right:12px;bottom:14px;margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}.cq-lampe{position:absolute;right:12px;top:12px;min-height:44px;border:0;border-radius:22px;padding:0 16px;background:#fff;color:#2b0d22;font:600 .95rem inherit}.cq-lampe[hidden],[data-relire][hidden],[data-photo][hidden]{display:none!important}.cq-lampe[aria-pressed=true]{background:#ffb384}
+.cq-cam.cq-vu .cq-vise i{box-shadow:0 0 0 999px rgba(10,8,12,.25),inset 0 0 0 8px #37b26c}.cq-cam p{position:absolute;left:12px;right:12px;bottom:14px;margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}.cq-lampe{position:absolute;right:12px;top:12px;min-height:44px;border:0;border-radius:22px;padding:0 16px;background:#fff;color:#2b0d22;font:600 .95rem inherit}.cq-lampe[hidden]{display:none!important}.cq-lampe[aria-pressed=true]{background:#ffb384}
+.cq-quoi{font-size:14px;color:var(--cq-doux);margin:0 0 12px}.cq-quoi b{color:var(--cq-fg)}
+.cq-fmt{border:1px solid var(--cq-trait);border-radius:16px;margin:0 0 16px;padding:12px 12px 4px}.cq-fmt h4{margin:0 0 8px;font-size:15px}.cq .cq-fmt button{display:flex;align-items:center;width:100%;min-height:48px;text-align:left;border-top:1px solid var(--cq-trait);padding:4px 0}.cq-fmt button b{flex:0 0 64px;font-size:16px}.cq-fmt button span{font-size:14px;color:var(--cq-doux);line-height:1.3}
+.cq .cq-poc{display:flex;align-items:center;min-height:56px;width:100%;text-align:left;border:1px solid var(--cq-trait);border-radius:16px;padding:8px 14px;margin:0 0 12px}.cq-poc span{flex:1}.cq-poc small{margin:0}.cq-poc i{flex:none;font-style:normal;font-weight:700;margin-left:12px}.cq .cq-poc[aria-pressed=true]{border:2px solid var(--cq-acc);padding:7px 13px}
+.cq .cq-gros{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:220px;border-radius:28px;background:var(--cq-acc);color:var(--cq-sur);font-weight:700;font-size:21px;margin:0 0 12px;padding:16px}.cq-gros svg{width:104px;height:104px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}.cq-gros span{font-weight:500;font-size:15px;margin-top:4px}.cq .cq-gros:active{transform:scale(.98)}.cq .cq-gros.cq-petit{flex-direction:row;min-height:56px;font-size:17px;border-radius:28px;padding:0 16px}.cq-petit svg{width:28px;height:28px;stroke-width:1.8;margin:0 10px 0 0}.cq-petit span{display:none}.cq-gros[hidden]{display:none!important}
 .cq-autre{display:flex;flex-wrap:wrap;margin:4px -4px 0}.cq-autre .cq-b{flex:1 1 140px;margin:4px}
 .cq-photo{max-width:100%;max-height:34vh;border-radius:10px;display:block;margin:0 auto 12px}
 .cq-info{position:fixed;left:12px;right:12px;bottom:18px;z-index:60;background:#2b2726;color:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;max-width:520px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.35)}
@@ -57,6 +61,9 @@
   const SORTES = [['qr', 'QR'], ['datamatrix', 'Data Matrix'], ['code128', 'Code 128'], ['ean13', 'EAN-13']];
   const NOMS = { qr: 'QR code', datamatrix: 'Data Matrix', code128: 'Code 128', ean13: 'EAN-13' };
   const fr = (n, d) => n.toFixed(d == null ? 1 : d).replace(/\.0+$/, '').replace('.', ',');
+  const QUOI = { qr: 'Le plus courant : tous les téléphones le lisent. Texte, adresse, Wi-Fi, contact…', datamatrix: 'Tout petit : pour marquer une pièce ou un outil, au laser ou à la micropercussion.', code128: 'Des barres pour une référence interne : lettres et chiffres, lu par les douchettes.',
+    ean13: '<b>Le code-barres des produits vendus en magasin.</b> 13 chiffres : le dernier est une clé, calculée ici si tu en donnes 12. Pour vendre un produit, le numéro s\'achète auprès de GS1. Pour un usage chez toi seulement, commence par 2 (20 à 29) : ces numéros sont réservés à l\'usage interne.' };
+  const FORMATS_FIC = [['png', 'PNG', 'Image nette, lue partout. Le bon choix par défaut'], ['jpeg', 'JPEG', 'Pour les logiciels qui refusent le PNG'], ['webp', 'WebP', 'Image légère, pour un site web'], ['bmp', 'BMP', 'Anciens logiciels et étiqueteuses'], ['svg', 'SVG', 'Dessin qui s\'agrandit sans flou'], ['pdf', 'PDF', 'À sa vraie taille, pour imprimer'], ['dxf', 'DXF', 'Découpe laser, plasma, gravure, CAO']];
   const nombre = s => { const v = parseFloat(String(s).replace(/\s/g, '').replace(',', '.')); return isFinite(v) ? v : NaN; };
 
   /* Réunit contenu + réglages en un code. Seule porte d'entrée : écran, série et historique passent tous par ici. */
@@ -79,10 +86,10 @@
       copier: t => navigator.clipboard.writeText(t), ouvrir: u => { window.open(u, '_blank', 'noopener'); }, lecteur: null, copierImage: null, imprimer: null, partager: null, ouvrirRef: null, exemple: null
     }, hote || {});
     const lireJ = (k, d) => { try { const v = JSON.parse(H.lire(k)); return v == null ? d : v; } catch (e) { return d; } }, ecrireJ = (k, v) => H.ecrire(k, JSON.stringify(v));
-    const DEFAUT = { contenu: 'texte', valeurs: {}, sorte: 'qr', niveau: 'H', largeur: '30', hauteur: '12', leg: 'auto', legende: '', couleur: '#000000', fond: '#ffffff', logo: '', logoPart: 20 };
+    const DEFAUT = { contenu: 'texte', valeurs: {}, sorte: 'qr', niveau: 'H', pochoir: false, pont: '.2', bord: '10', largeur: '30', hauteur: '12', leg: 'auto', legende: '', couleur: '#000000', fond: '#ffffff', logo: '', logoPart: 20 };
     let fichesV = null;
     let D = Object.assign({}, DEFAUT, lireJ('reglages', {}), { valeurs: {} }), ong = 'faire', histo = lireJ('historique', []), ordre = lireJ('ordre', []), saisies = {}, code = null, erreur = '', idOuvert = null;
-    let S = Object.assign({ texte: '', format: 'a4-3x8', depart: '0', reperes: false, l: '50', h: '30', sorte: 'qr', largeur: '25', niveau: 'H', legende: true }, lireJ('serie', {})), lu = null;
+    let S = Object.assign({ texte: '', format: 'a4-3x8', depart: '0', reperes: false, l: '50', h: '30', sorte: 'qr', largeur: '25', niveau: 'H', legende: true }, lireJ('serie', {})), lu = null, enr = false, sansDirect = false;
     if (!document.getElementById('cq-css')) { const s = document.createElement('style'); s.id = 'cq-css'; s.textContent = CSS_CODES; document.head.appendChild(s); }
     racine.innerHTML = ''; const R = document.createElement('div'); R.className = 'cq'; racine.appendChild(R); const q = s => R.querySelector(s), e = echap;
     const info = (t, btn, f) => { const a = q('.cq-info'); if (a) a.remove(); const d = document.createElement('div'); d.className = 'cq-info'; d.setAttribute('role', 'status'); d.innerHTML = '<span>' + e(t) + '</span>' + (btn ? '<button type="button">' + e(btn) + '</button>' : ''); if (btn) d.lastChild.onclick = () => { d.remove(); f(); }; R.appendChild(d); setTimeout(() => d.remove(), btn ? 7000 : 3500); };
@@ -114,9 +121,12 @@
       if (impossible(D.sorte)) D.sorte = 'qr';
       return '<div class="cq-deux"><div><div class="cq-types" role="group" aria-label="Contenu du code">' + ordonnes().map(x => '<button type="button" data-type="' + x.id + '" aria-pressed="' + (x.id === D.contenu) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICO[x.id] + '"/></svg>' + e(x.nom) + '</button>').join('') + '</div>'
         + '<div data-form>' + (c.fiche && D.sorte !== 'ean13' ? formFiche() : D.sorte === 'ean13' ? champ({ id: 't', nom: 'Numéro : 12 ou 13 chiffres', mode: 'numeric', ex: '376000000001' }, D.valeurs.t) : c.champs.map(x => champ(x, D.valeurs[x.id])).join('')) + '</div></div>'
-        + '<div class="cq-droite">' + seg('sorte', SORTES, D.sorte, impossible) + '<div class="cq-vue"></div><div class="cq-fiche"></div><div data-avis></div><div class="cq-sorties" data-sorties>'
-        + '<button type="button" class="cq-b cq-p" data-s="png">Image</button><button type="button" class="cq-b" data-s="pdf">PDF</button><button type="button" class="cq-b" data-s="svg">SVG</button><button type="button" class="cq-b" data-s="copier">Copier</button>' + (H.partager ? '<button type="button" class="cq-b" data-s="partager">Partager</button>' : '') + (H.imprimer ? '<button type="button" class="cq-b" data-s="imprimer">Imprimer</button>' : '') + '</div>'
-        + '<details data-reg' + (vueFaire.ouvert ? ' open' : '') + '><summary>Taille et habillage</summary><div class="cq-rang"><label class="cq-c"><span>Largeur en mm</span><input type="text" inputmode="decimal" data-d="largeur" value="' + e(D.largeur) + '"></label>' + (barre ? '<label class="cq-c"><span>Hauteur en mm</span><input type="text" inputmode="decimal" data-d="hauteur" value="' + e(D.hauteur) + '"></label>' : '') + '</div>'
+        + '<div class="cq-droite">' + seg('sorte', SORTES, D.sorte, impossible) + '<p class="cq-quoi">' + QUOI[D.sorte] + '</p>' + '<div class="cq-vue"></div><div class="cq-fiche"></div><div data-avis></div><div class="cq-sorties" data-sorties>'
+        + '<button type="button" class="cq-b cq-p" data-enr aria-expanded="' + enr + '">Enregistrer</button><button type="button" class="cq-b" data-s="copier">Copier</button>' + (H.partager ? '<button type="button" class="cq-b" data-s="partager">Partager</button>' : '') + (H.imprimer ? '<button type="button" class="cq-b" data-s="imprimer">Imprimer</button>' : '') + '</div>'
+        + '<div class="cq-fmt" data-fmt' + (enr ? '' : ' hidden') + '><h4>Sous quel format ?</h4>' + FORMATS_FIC.map(f => '<button type="button" data-s="' + f[0] + '"><b>' + f[1] + '</b><span>' + f[2] + '</span></button>').join('') + '</div>'
+        + '<button type="button" class="cq-poc" data-poc aria-pressed="' + !!D.pochoir + '"><span><b>Faire un pochoir</b><small>À découper puis à peindre : tout reste relié, rien ne tombe</small></span><i>' + (D.pochoir ? 'Oui' : 'Non') + '</i></button>'
+        + (D.pochoir ? (barre ? '' : '<label class="cq-c" style="margin-bottom:4px"><span>Ponts qui tiennent les morceaux</span></label>' + seg('pont', [['.2', 'Fins, lecture sûre'], ['.3', 'Plus solides']], D.pont)) + '<div class="cq-rang"><label class="cq-c"><span>Largeur du code en mm</span><input type="text" inputmode="decimal" data-d="largeur" value="' + e(D.largeur) + '"></label><label class="cq-c"><span>Bord autour en mm</span><input type="text" inputmode="decimal" data-d="bord" value="' + e(D.bord) + '"></label></div>' : '')
+        + '<details data-reg' + (vueFaire.ouvert ? ' open' : '') + '><summary>Taille et habillage</summary><div class="cq-rang">' + (D.pochoir ? '' : '<label class="cq-c"><span>Largeur en mm</span><input type="text" inputmode="decimal" data-d="largeur" value="' + e(D.largeur) + '"></label>') + (barre ? '<label class="cq-c"><span>Hauteur en mm</span><input type="text" inputmode="decimal" data-d="hauteur" value="' + e(D.hauteur) + '"></label>' : '') + '</div>'
         + (D.sorte === 'qr' ? (c.max ? '<small style="margin-bottom:12px">Correction moyenne (M), imposée par la norme du virement.</small>' : '<label class="cq-c" style="margin-bottom:4px"><span>Correction : part du code qui peut être abîmée</span></label>' + seg('niveau', [['L', '7 %'], ['M', '15 %'], ['Q', '25 %'], ['H', '30 %']], D.niveau)) : '')
         + (D.sorte === 'ean13' ? '' : '<label class="cq-c" style="margin-bottom:4px"><span>Texte sous le code</span></label>' + seg('leg', [['auto', 'Automatique'], ['perso', 'Le mien'], ['non', 'Aucun']], D.leg) + (D.leg === 'perso' ? '<label class="cq-c"><span>Mon texte</span><textarea rows="2" data-d="legende">' + e(D.legende) + '</textarea></label>' : ''))
         + '<div class="cq-rang"><label class="cq-c"><span>Couleur</span><input type="color" data-d="couleur" value="' + e(D.couleur) + '"></label><label class="cq-c"><span>Fond</span><input type="color" data-d="fond" value="' + e(D.fond === 'aucun' ? '#ffffff' : D.fond) + '"></label></div><label class="cq-case"><input type="checkbox" data-sansfond' + (D.fond === 'aucun' ? ' checked' : '') + '>Fond transparent</label>'
@@ -125,27 +135,34 @@
     function actualiser() {
       if (ong !== 'faire') return; code = null; erreur = ''; const v = q('.cq-vue'), vide = Codes.contenu(D.contenu).fiche && D.sorte !== 'ean13' ? !D.valeurs.fiche && !propre(D.valeurs.p) && !propre(D.valeurs.n) && !propre(D.valeurs.o) : Object.keys(D.valeurs).every(k => !propre(D.valeurs[k] === true || D.valeurs[k] === false ? '' : D.valeurs[k]) || /^(k|g)$/.test(k));
       const o = Codes.optionsDe(D, legende(D)); if (D.sorte !== 'qr') o.logo = null;
-      if (!vide) try { code = Codes.fabriquer(D); } catch (x) { if (!(x instanceof ErreurCode)) throw x; erreur = x.message; }
-      v.className = 'cq-vue' + (code && code.barres ? ' cq-large' : ''); v.innerHTML = code ? Codes.svg(code, o) : '<span>' + (vide ? 'Le code apparaît ici pendant que tu remplis.' : 'Pas encore de code') + '</span>';
-      const p = code && plan(code, o); q('.cq-fiche').textContent = code ? NOMS[D.sorte] + ' · ' + fr(p.L) + ' × ' + fr(p.H) + ' mm · ' + (code.barres ? 'barre fine de ' : 'carrés de ') + fr(p.module, 2) + ' mm' : '';
-      const l = code ? Codes.conseils(code, o) : erreur ? [erreur] : []; if (code && code.baisse) l.unshift('Correction baissée à ' + { L: '7 %', M: '15 %', Q: '25 %' }[code.baisse] + ' pour que toute la fiche tienne. Imprime-le assez grand, ou coche « Note courte ».'); q('[data-avis]').innerHTML = l.length ? '<div class="cq-avis" role="alert"><b>' + (code ? 'Attention à la lecture' : 'À corriger') + '</b>' + l.map(e).join('<br>') + '</div>' : '';
+      if (!vide && !(D.sorte === 'ean13' && !propre(D.valeurs.t))) try { code = Codes.fabriquer(D); } catch (x) { if (!(x instanceof ErreurCode)) throw x; erreur = x.message; }
+      v.className = 'cq-vue' + (code && code.barres ? ' cq-large' : ''); const po = code && D.pochoir ? Codes.pochoir(code, optsP(o)) : null; v.innerHTML = po ? Codes.pochoirSvg(po, true) : code ? Codes.svg(code, o) : '<span>' + (vide || (D.sorte === 'ean13' && !propre(D.valeurs.t)) ? D.sorte === 'ean13' ? 'Tape 12 ou 13 chiffres : le code-barres apparaît ici.' : 'Le code apparaît ici pendant que tu remplis.' : 'Le code apparaîtra quand ce qui est signalé dessous sera corrigé.') + '</span>';
+      const p = code && plan(code, o); q('.cq-fiche').textContent = code ? NOMS[D.sorte] + ' · ' + fr(p.L) + ' × ' + fr(p.H) + ' mm · ' + (code.barres ? 'barre fine de ' : 'carrés de ') + fr(p.module, 2) + ' mm' : ''; if (po) q('.cq-fiche').textContent = 'Pochoir · plaque de ' + fr(po.L) + ' × ' + fr(po.H) + ' mm · ' + po.trous.length + ' trous' + (po.ponts ? ' · ' + po.ponts + ' ponts de ' + fr(po.pont, 1) + ' mm' : '') + '. En noir : ce qui est découpé.';
+      const l = po ? conseilsP(po) : code ? Codes.conseils(code, o) : erreur ? [erreur] : []; if (code && code.baisse) l.unshift('Correction baissée à ' + { L: '7 %', M: '15 %', Q: '25 %' }[code.baisse] + ' pour que toute la fiche tienne. Imprime-le assez grand, ou coche « Note courte ».'); q('[data-avis]').innerHTML = l.length ? '<div class="cq-avis" role="alert"><b>' + (po ? 'Pour un pochoir solide' : code ? 'Attention à la lecture' : 'À corriger') + '</b>' + l.map(e).join('<br>') + '</div>' : '';
       Array.from(R.querySelectorAll('[data-s]')).forEach(b => { b.disabled = !code; });
     }
+    const optsP = o => Object.assign({}, o, { pont: +D.pont || .2, bord: Math.max(2, nombre(D.bord) || 10) });
+    const conseilsP = p => { const l = []; if (p.ponts && p.pont < 1) l.push('Ponts très fins (' + fr(p.pont, 1) + ' mm). Pour une plaque de métal, vise 1 mm au moins : ' + Math.ceil((p.L - 2 * (nombre(D.bord) || 10)) / p.pont / 5) * 5 + ' mm de large pour le code.'); if (D.logo) l.push('Le logo n\'est pas repris dans le pochoir.'); if (p.ponts) l.push('La peinture referme en partie les ponts : essaie de lire le code peint avant d\'en faire une série.'); if (D.sorte === 'qr' && code && code.niveau !== 'H') l.push('Remets la correction sur 30 % : la peinture bave toujours un peu.'); return l; };
     function garder(id) {
       const d = JSON.parse(JSON.stringify(D)), cle = x => JSON.stringify([x.contenu, x.valeurs, x.sorte]); histo = histo.filter(x => cle(x.d) !== cle(d) && x.id !== id); histo.unshift({ id: Date.now(), d }); histo = histo.slice(0, 200);
       while (!ecrireJ('historique', histo) && histo.length > 1) histo.pop();
       const r = {}; ['sorte', 'niveau', 'largeur', 'hauteur', 'leg', 'couleur', 'fond'].forEach(k => r[k] = D[k]); ecrireJ('reglages', r);
     }
+    const octetsDe = b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(new Uint8Array(f.result)); f.readAsArrayBuffer(b); });
     const bytesPng = c => new Promise(ok => c.toBlob(b => { const f = new FileReader(); f.onload = () => ok([new Uint8Array(f.result), b]); f.readAsArrayBuffer(b); }, 'image/png'));
     async function sortir(quoi) {
       const o = Codes.optionsDe(D, legende(D)); if (D.sorte !== 'qr') o.logo = null;
       try {
-        let m = '';
-        if (quoi === 'svg') m = await H.fichier(nomFic(D, 'svg'), 'image/svg+xml', octets(Codes.svg(code, o)));
+        let m = ''; const po = D.pochoir ? Codes.pochoir(code, optsP(o)) : null, nom = x => (po ? 'pochoir-' : '') + nomFic(D, x);
+        if (quoi === 'dxf') { if (o.logo && !po) info('Le DXF sort sans le logo.'); m = await H.fichier(nom('dxf'), 'application/dxf', po ? Codes.pochoirDxf(po) : Codes.dxf(code, o)); }
+        else if (quoi === 'svg') m = await H.fichier(nom('svg'), 'image/svg+xml', octets(po ? Codes.pochoirSvg(po) : Codes.svg(code, o)));
+        else if (quoi === 'pdf' && po) m = await H.fichier(nom('pdf'), 'application/pdf', Codes.pochoirPdf(po));
         else if (quoi === 'pdf') { const p = plan(code, o); if (o.logo) info('Le PDF sort sans le logo. Pour le garder, prends l\'image ou le SVG.'); m = await H.fichier(nomFic(D, 'pdf'), 'application/pdf', Codes.pdf([{ code, options: o }], { page: [p.L + 2, p.H + 2], cols: 1, ligs: 1, larg: p.L + 2, haut: p.H + 2, gauche: 0, haute: 0, pasX: 0, pasY: 0 })); if (o.logo) m = ''; }
-        else { const c = await Codes.canvas(code, o, 1200), b = await bytesPng(c);
+        else if (quoi === 'jpeg' || quoi === 'webp' || quoi === 'bmp') { const oo = quoi !== 'webp' && o.fond === 'aucun' ? Object.assign({}, o, { fond: '#ffffff' }) : o, c = po ? Codes.pochoirCanvas(po, 1600) : await Codes.canvas(code, oo, 1200);   // JPEG et BMP n'ont pas de transparence
+          if (quoi === 'bmp') m = await H.fichier(nom('bmp'), 'image/bmp', Codes.bmp(c)); else { const b = await new Promise(ok => c.toBlob(ok, 'image/' + quoi, .95)); if (!b || b.type !== 'image/' + quoi) throw new ErreurCode('Cet appareil ne sait pas écrire du ' + (quoi === 'webp' ? 'WebP' : 'JPEG') + '. Prends le PNG.'); m = await H.fichier(nom(quoi === 'jpeg' ? 'jpg' : 'webp'), b.type, await octetsDe(b)); } }
+        else { const c = po ? Codes.pochoirCanvas(po, 1600) : await Codes.canvas(code, o, 1200), b = await bytesPng(c);
           if (quoi === 'copier') { if (H.copierImage) m = await H.copierImage(b[0]) || 'Image copiée'; else if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b[1] })]); m = 'Image copiée'; } else { await H.copier(code.contenu); m = 'Texte du code copié (ce téléphone ne copie pas les images)'; } }
-          else if (quoi === 'partager') m = await H.partager(nomFic(D, 'png'), 'image/png', b[0]); else if (quoi === 'imprimer') m = await H.imprimer(b[0], plan(code, o)); else m = await H.fichier(nomFic(D, 'png'), 'image/png', b[0]); }
+          else if (quoi === 'partager') m = await H.partager(nom('png'), 'image/png', b[0]); else if (quoi === 'imprimer') m = await H.imprimer(b[0], po || plan(code, o)); else m = await H.fichier(nom('png'), 'image/png', b[0]); }
         garder(idOuvert); idOuvert = null; if (m) info(m);
       } catch (x) { info(x instanceof ErreurCode ? x.message : 'Impossible : ' + (x && x.message || x)); }
     }
@@ -176,23 +193,26 @@
     }
 
     /* Lire */
-    /* L'appareil photo s'ouvre tout seul et lit en continu : rien à toucher, rien à photographier. */
-    const vueLire = () => '<div class="cq-cam" data-cam hidden><video playsinline muted autoplay></video><div class="cq-vise" aria-hidden="true"><i></i></div><p role="status" data-camtxt>Vise le code</p><button type="button" class="cq-lampe" data-lampe hidden aria-pressed="false">Lampe</button></div><button type="button" class="cq-b cq-p cq-plein" data-relire hidden>Lire un autre code</button><div class="cq-autre"><button type="button" class="cq-b" data-image>Lire une image enregistrée</button><button type="button" class="cq-b" data-photo hidden>Prendre une photo</button></div><input type="file" accept="image/*" capture="environment" hidden data-fl="1"><input type="file" accept="image/*" hidden data-fl="2"><div data-lu>' + resLu() + '</div>';
+    /* Un gros bouton ouvre l'appareil photo, qui lit en continu. Il ne s'ouvre jamais de lui-même : revenir sur cet écran ne le rallume pas. */
+    const vueLire = () => '<button type="button" class="cq-gros' + (lu ? ' cq-petit' : '') + '" data-relire><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500a2 2 0 0 1 2-2h2.500L9 4h6l1.500 2.500H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>' + (lu ? 'Lire un autre code' : 'Lire un code') + '<span>Touche, vise : il se lit tout seul</span></button><div class="cq-cam" data-cam hidden><video playsinline muted autoplay></video><div class="cq-vise" aria-hidden="true"><i></i></div><p role="status" data-camtxt>Vise le code</p><button type="button" class="cq-lampe" data-lampe hidden aria-pressed="false">Lampe</button></div><button type="button" class="cq-b cq-plein" data-fermecam hidden>Fermer l\'appareil photo</button><div class="cq-autre"' + (lu ? ' hidden' : '') + '><button type="button" class="cq-b" data-image>Depuis une image</button><button type="button" class="cq-b" data-photo>Prendre une photo</button></div><input type="file" accept="image/*" capture="environment" hidden data-fl="1"><input type="file" accept="image/*" hidden data-fl="2"><div data-lu>' + resLu() + '</div>';
     const resLu = () => !lu ? '' : (lu.img ? '<img class="cq-photo" alt="" src="' + lu.img + '">' : '') + (lu.attente ? '<p class="cq-vide" role="status">Recherche du code…</p>' : lu.texte == null ? '<div class="cq-avis" role="alert"><b>Aucun code trouvé</b>' + e(lu.raison || 'Rapproche-toi, évite les reflets et cadre le code bien droit, avec un peu de blanc autour.') + '</div>'
-      : '<div class="cq-res"><h3>' + e(lu.r.nom) + '</h3><p>' + e(lu.r.resume) + '</p><div class="cq-sorties" style="margin:0">' + (lu.r.ouvrir || (lu.r.genre === 'ref' && H.ouvrirRef) ? '<button type="button" class="cq-b cq-p" data-lo>Ouvrir</button>' : '') + '' + (lu.r.genre === 'contact' ? '<button type="button" class="cq-b cq-p" data-lf>Créer une fiche</button>' : '') + '<button type="button" class="cq-b" data-lc>Copier</button><button type="button" class="cq-b" data-lr>Refaire ce code</button></div><small style="margin-top:10px">' + e(lu.format || '') + '</small></div>');
+      : '<div class="cq-res"><h3>' + e(lu.r.nom) + '</h3><p>' + e(lu.r.resume) + '</p><div class="cq-sorties" style="margin:0">' + (lu.r.ouvrir || (lu.r.genre === 'ref' && H.ouvrirRef) ? '<button type="button" class="cq-b cq-p" data-lo>Ouvrir</button>' : '') + (lu.r.genre === 'contact' ? '<button type="button" class="cq-b cq-p" data-lf>Créer une fiche</button>' : '') + (lu.r.genre === 'wifi' && Codes.decomposer(lu.texte).valeurs.p ? '<button type="button" class="cq-b cq-p" data-lp>Copier le mot de passe</button>' : '')
+        + '<button type="button" class="cq-b" data-lc>Copier</button><button type="button" class="cq-b" data-lg>Partager</button><button type="button" class="cq-b" data-lt>Enregistrer en texte</button><button type="button" class="cq-b" data-lr>Reproduire ce code</button>' + (lu.r.genre === 'contact' ? '' : '<button type="button" class="cq-b" data-lm>Modifier</button>') + '</div><small style="margin-top:10px">' + e(lu.format || '') + '</small></div>');
     let flux = null, camN = 0;
-    function arreterCam() { camN++; if (flux) { flux.getTracks().forEach(t => t.stop()); flux = null; } const c = q('[data-cam]'); if (c) c.hidden = true; }
+    function arreterCam() { camN++; if (flux) { flux.getTracks().forEach(t => t.stop()); flux = null; } const c = q('[data-cam]'); if (c) c.hidden = true; const g = q('[data-relire]'), x = q('[data-fermecam]'), a = q('.cq-autre'); if (g) g.hidden = false; if (x) x.hidden = true; if (a) a.hidden = !!lu; }
+    const voirLu = () => { if (ong === 'lire' && R.isConnected) dessiner(); Codes.dernierLu = lu && lu.texte != null ? lu : null; const z = q('.cq-res,.cq-avis'); if (z) z.scrollIntoView({ block: 'nearest' }); };
     async function ouvrirCam() {
       arreterCam(); const n = camN, c = q('[data-cam]'); if (!c || !H.lecteur) return; const v = c.querySelector('video'), txt = t => { const z = q('[data-camtxt]'); if (z) z.textContent = t; };
-      lu = null; q('[data-lu]').innerHTML = ''; q('[data-relire]').hidden = true; q('[data-photo]').hidden = true; c.hidden = false; txt('Ouverture de l\'appareil photo…');
+      if (sansDirect) { q('[data-fl="1"]').click(); return; }
+      lu = null; q('[data-lu]').innerHTML = ''; q('[data-relire]').hidden = true; q('.cq-autre').hidden = true; q('[data-fermecam]').hidden = false; c.classList.remove('cq-vu'); c.hidden = false; txt('Ouverture de l\'appareil photo…');
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('absent');
         const f = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } } });
         if (n !== camN || !R.isConnected) { f.getTracks().forEach(t => t.stop()); return; }
         flux = f; v.srcObject = f; await v.play();
       } catch (x) {
-        if (n !== camN) return; arreterCam(); q('[data-photo]').hidden = false;
-        q('[data-lu]').innerHTML = '<div class="cq-avis" role="alert"><b>L\'appareil photo ne s\'ouvre pas</b>' + (x && x.name === 'NotAllowedError' ? 'Il n\'est pas autorisé. Autorise-le pour cette application dans les réglages du téléphone, puis reviens ici.' : 'Prends le code en photo à la place.') + '</div>'; return;
+        if (n !== camN) return; arreterCam(); sansDirect = true; try { q('[data-fl="1"]').click(); } catch (y) { /* il touchera le bouton */ }
+        q('[data-lu]').innerHTML = '<div class="cq-avis" role="alert"><b>L\'appareil photo ne s\'ouvre pas</b>' + (x && x.name === 'NotAllowedError' ? 'Il n\'est pas autorisé pour la lecture en direct. ' : '') + 'Le gros bouton prend maintenant une photo : elle est lue aussitôt.</div>'; return;
       }
       const piste = flux.getVideoTracks()[0], cap = piste.getCapabilities ? piste.getCapabilities() : {};
       try { if (cap.focusMode && cap.focusMode.indexOf('continuous') >= 0) await piste.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (x) { /* mise au point du téléphone */ }
@@ -206,17 +226,18 @@
           if (!r) { try { r = await H.lecteur(v, true); } catch (x) { r = null; } }
         }
         if (n !== camN) return;
-        if (r && r.texte) { if (navigator.vibrate) { try { navigator.vibrate(60); } catch (x) { /* facultatif */ } } arreterCam(); lu = { texte: r.texte, format: r.format, r: Codes.reconnaitre(r.texte) }; q('[data-lu]').innerHTML = resLu(); q('[data-relire]').hidden = false; return; }
+        // une seconde d'arrêt sur image : on voit ce qui a été lu
+        if (r && r.texte) { v.pause(); const k = q('[data-cam]'); if (k) k.classList.add('cq-vu'); txt('Code lu : ' + Codes.reconnaitre(r.texte).nom); await new Promise(z => setTimeout(z, 1000)); if (n !== camN) return; if (navigator.vibrate) { try { navigator.vibrate(60); } catch (x) { /* facultatif */ } } arreterCam(); lu = { texte: r.texte, format: r.format, r: Codes.reconnaitre(r.texte) }; voirLu(); return; }
         setTimeout(boucle, 90);
       })();
     }
     async function lireImage(f) {
-      if (!f) return; arreterCam(); q('[data-relire]').hidden = false; lu = { attente: 1, img: URL.createObjectURL(f) }; q('[data-lu]').innerHTML = resLu();
+      if (!f) return; arreterCam(); lu = { attente: 1, img: URL.createObjectURL(f) }; q('[data-lu]').innerHTML = resLu();
       try {
         if (!H.lecteur) throw new ErreurCode('La lecture n\'est pas installée ici.'); const i = new Image(); await new Promise((ok, ko) => { i.onload = ok; i.onerror = () => ko(new ErreurCode('Cette image ne s\'ouvre pas.')); i.src = lu.img; });
         const r = await H.lecteur(i); lu = r ? { img: lu.img, texte: r.texte, format: r.format, r: Codes.reconnaitre(r.texte) } : { img: lu.img, texte: null };
       } catch (x) { lu = { img: lu.img, texte: null, raison: x instanceof ErreurCode ? x.message : 'Erreur : ' + x.message }; }
-      if (q('[data-lu]')) q('[data-lu]').innerHTML = resLu();
+      voirLu();
     }
 
     /* Historique */
@@ -227,8 +248,7 @@
 
     function dessiner() {
       R.innerHTML = '<div class="cq-ong" role="tablist">' + [['faire', 'Codes'], ['fiches', 'Fiches'], ['serie', 'Série'], ['lire', 'Lire'], ['histo', 'Historique']].map(o => '<button type="button" role="tab" data-ong="' + o[0] + '" aria-selected="' + (ong === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' + (ong === 'faire' ? vueFaire() : ong === 'serie' ? vueSerie() : ong === 'lire' ? vueLire() : ong === 'fiches' ? '<div data-fiches></div>' : vueHisto());
-      if (ong === 'lire' && !lu) ouvrirCam(); else arreterCam();
-      if (ong === 'lire' && lu) q('[data-relire]').hidden = false;
+      arreterCam();
       if (ong === 'fiches') fichesV = Codes.ecranFiches(q('[data-fiches]'), H, { info, fichier: (n, m, o) => Promise.resolve(H.fichier(n, m, o)), versQR: versQR });
       actualiser(); bilan();
     }
@@ -240,15 +260,19 @@
       if (d.fich) { const id = D.valeurs.fiche && D.valeurs.fiche.id; ong = 'fiches'; dessiner(); if (d.fich === 'nouvelle') fichesV.nouvelle(); else if (id) fichesV.ouvrir(id); }
       else if ('lf' in d) { ong = 'fiches'; dessiner(); fichesV.depuisVcard(lu.texte); }
       else if (d.ong) { if (d.ong === 'lire') lu = null; ong = d.ong; dessiner(); } else if (d.type) { if (Date.now() - debut > 400) choisirType(d.type); }
-      else if (d.s) sortir(d.s);
+      else if (d.s) sortir(d.s); else if ('enr' in d) { enr = !enr; b.setAttribute('aria-expanded', enr); q('[data-fmt]').hidden = !enr; if (enr) q('[data-fmt]').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      else if ('poc' in d) { D.pochoir = !D.pochoir; if (D.pochoir) { D.avantP = D.largeur; if (nombre(D.largeur) < 80) D.largeur = '150'; if (D.sorte === 'qr') D.niveau = 'H'; } else if (D.avantP) D.largeur = D.avantP; dessiner(); }
       else if (d.v) { const n = b.parentNode.dataset.seg; if (n === 'ssorte') { S.sorte = d.v; ecrireJ('serie', S); } else { D[n] = d.v; if (n === 'leg' && d.v === 'perso' && !D.legende) D.legende = legende(Object.assign({}, D, { leg: 'auto' })); if (n === 'sorte' && (d.v === 'code128' || d.v === 'ean13') && nombre(D.largeur) < 40) D.largeur = '40'; } dessiner(); }
       else if ('logo' in d) { if (D.logo) { D.logo = ''; dessiner(); } else q('[data-flogo]').click(); }
-      else if ('relire' in d) ouvrirCam();
+      else if ('relire' in d) { lu = null; dessiner(); ouvrirCam(); } else if ('fermecam' in d) arreterCam();
       else if ('csv' in d) q('[data-fcsv]').click(); else if ('photo' in d) q('[data-fl="1"]').click(); else if ('image' in d) q('[data-fl="2"]').click();
       else if ('planche' in d) { const r = calculSerie(); Promise.resolve().then(() => H.fichier('etiquettes-' + r.bons.length + '.pdf', 'application/pdf', Codes.pdf(r.bons, r.f))).then(m => m && info(m), x => info('Impossible : ' + x.message)); }
       else if ('lc' in d) Promise.resolve(H.copier(lu.texte)).then(() => info('Copié'), () => info('La copie a été refusée.'));
       else if ('lo' in d) { if (lu.r.genre === 'ref') H.ouvrirRef(lu.texte); else H.ouvrir(lu.r.ouvrir); }
-      else if ('lr' in d) { saisies[D.contenu] = D.valeurs; D.contenu = 'texte'; D.valeurs = { t: lu.texte }; D.sorte = 'qr'; ong = 'faire'; dessiner(); }
+      else if ('lp' in d) Promise.resolve(H.copier(Codes.decomposer(lu.texte).valeurs.p)).then(() => info('Mot de passe copié'), () => info('La copie a été refusée.'));
+      else if ('lt' in d) Promise.resolve().then(() => H.fichier('code-lu-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt', 'text/plain', octets(lu.texte))).then(m => m && info(m), x => info('Impossible : ' + x.message));
+      else if ('lg' in d) { const t = lu.texte; if (H.partagerTexte) H.partagerTexte(t); else if (navigator.share) navigator.share({ text: t }).catch(x => { if (x && x.name !== 'AbortError') Promise.resolve(H.copier(t)).then(() => info('Le partage n\'est pas possible ici : texte copié.')); }); else Promise.resolve(H.copier(t)).then(() => info('Le partage n\'est pas possible ici : texte copié.')); }
+      else if ('lr' in d || 'lm' in d) { const f = lu.format || '', x = 'lm' in d ? Codes.decomposer(lu.texte) : { contenu: 'texte', valeurs: { t: lu.texte } }; saisies[D.contenu] = D.valeurs; D.contenu = x.contenu; D.valeurs = x.valeurs; D.sorte = /data.?matrix/i.test(f) ? 'datamatrix' : /128/.test(f) ? 'code128' : /ean.?13/i.test(f) ? 'ean13' : 'qr'; if (impossible(D.sorte)) D.sorte = 'qr'; idOuvert = null; ong = 'faire'; dessiner(); window.scrollTo(0, 0); }
       else if (d.h) { const h = histo.filter(x => x.id === +d.h)[0]; D = Object.assign({}, DEFAUT, JSON.parse(JSON.stringify(h.d))); idOuvert = h.id; ong = 'faire'; dessiner(); }
       else if (d.hx) { const k = histo.map(x => x.id).indexOf(+d.hx), h = histo.splice(k, 1)[0]; ecrireJ('historique', histo); dessiner(); info('Retiré de l\'historique', 'Annuler', () => { histo.splice(k, 0, h); ecrireJ('historique', histo); if (ong === 'histo') dessiner(); }); }
     });
@@ -278,7 +302,7 @@
     document.addEventListener('pointermove', bouge); document.addEventListener('pointerup', leve); document.addEventListener('pointercancel', annule);
     R.addEventListener('touchmove', v => { if (pris) v.preventDefault(); }, { passive: false }); R.addEventListener('contextmenu', v => { if (v.target.closest('[data-type]')) v.preventDefault(); });
     dessiner();
-    return { lire: () => { ong = 'lire'; lu = null; dessiner(); }, faire: () => { if (ong === 'lire' || ong === 'fiches') { ong = 'faire'; dessiner(); } }, fermer: arreterCam, fiches: () => { ong = 'fiches'; dessiner(); return fichesV; }, retour: () => ong === 'fiches' && fichesV ? fichesV.retour() : false,
+    return { lire: garde => { ong = 'lire'; lu = garde && Codes.dernierLu || null; dessiner(); }, faire: () => { if (ong === 'lire' || ong === 'fiches') { ong = 'faire'; dessiner(); } }, fermer: arreterCam, fiches: () => { ong = 'fiches'; dessiner(); return fichesV; }, retour: () => ong === 'fiches' && fichesV ? fichesV.retour() : false,
       recevoir: o => { ong = 'fiches'; dessiner(); fichesV.recevoir(o); },
       aller: o => { ong = o; dessiner(); }, ouvrir: (contenu, valeurs, sorte) => { D = Object.assign({}, D, { contenu, valeurs: valeurs || {}, sorte: sorte || 'qr' }); ong = 'faire'; dessiner(); }, lu: (texte, format) => { lu = { texte, format, r: Codes.reconnaitre(texte) }; ong = 'lire'; dessiner(); }, onglet: () => ong, etat: () => ({ onglet: ong, contenu: D.contenu, sorte: D.sorte, niveau: D.niveau, largeur: D.largeur }) };
   };

@@ -42,6 +42,21 @@
     return un('texte', 'Texte', t);
   };
 
+  /* Le contraire de « faire » : retrouve le formulaire d'un texte lu, pour le modifier. Rend { contenu, valeurs }. */
+  Codes.decomposer = function (t) {
+    const g = Codes.reconnaitre(t).genre, d = s => { try { return decodeURIComponent(String(s || '')); } catch (e) { return String(s || ''); } }, plus = s => d(String(s || '').replace(/\+/g, ' ')), ch = (k, deb) => { const m = new RegExp('(?:^|\\n)' + k + '[^:\\n]*:([^\\n\\r]*)', 'i').exec(t); return m ? m[1].replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1') : ''; }; let v = null, m;
+    if (g === 'url') v = { u: t };
+    else if (g === 'ref' && (m = /^utillage:([^/]+)\/([^?]*)(?:\?d=(.*))?/i.exec(t))) v = { g: m[1], r: plus(m[2]), d: plus(m[3]) };
+    else if (g === 'wifi') { const w = k => { const x = new RegExp('[:;]' + k + ':((?:\\\\.|[^;\\\\])*)').exec(t); return x ? x[1].replace(/\\(.)/g, '$1') : ''; }, k = w('T'); v = { s: w('S'), p: w('P'), k: /wep/i.test(k) ? 'WEP' : k && !/nopass/i.test(k) ? 'WPA' : 'nopass', h: /true/i.test(w('H')) }; }
+    else if (g === 'tel') v = { n: t.slice(4) };
+    else if (g === 'sms' && (m = /^sms(?:to)?:([^:?]*)(?::([\s\S]*))?/i.exec(t))) v = { n: m[1], m: m[2] || '' };
+    else if (g === 'mail') { const q = t.slice(7).split('?'), a = k => { const x = new RegExp('(?:^|&)' + k + '=([^&]*)', 'i').exec(q[1] || ''); return x ? d(x[1]) : ''; }; v = { a: d(q[0]), s: a('subject'), m: a('body') }; }
+    else if (g === 'geo' && (m = /^geo:(-?[\d.]+),(-?[\d.]+)/i.exec(t))) v = { la: m[1].replace('.', ','), lo: m[2].replace('.', ',') };
+    else if (g === 'agenda') { const j = k => { const x = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d))?/.exec(ch(k)); return x ? x[1] + '-' + x[2] + '-' + x[3] + 'T' + (x[4] || '00') + ':' + (x[5] || '00') : ''; }; v = { t: ch('SUMMARY'), d: j('DTSTART'), f: j('DTEND'), l: ch('LOCATION'), n: ch('DESCRIPTION') }; }
+    else if (g === 'sepa') { const l = t.split(/\r?\n/); v = { n: l[5] || '', i: l[6] || '', b: l[4] || '', m: (l[7] || '').replace('EUR', '').replace('.', ','), r: l[10] || '' }; }
+    return v ? { contenu: g, valeurs: v } : { contenu: 'texte', valeurs: { t } };
+  };
+
   /* Série : une ligne par code, « contenu ; légende ; copies ». Accepte le copier-coller d'un tableur et les CSV. */
   Codes.serie = function (texte) {
     const l = String(texte || '').replace(/^\ufeff/, '').split(/\r?\n/).filter(x => x.trim()), sep = l.some(x => x.indexOf('\t') >= 0) ? '\t' : l.some(x => x.indexOf(';') >= 0) ? ';' : null;
