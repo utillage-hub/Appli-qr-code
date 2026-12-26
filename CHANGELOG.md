@@ -1,5 +1,12 @@
 # Historique
 
+## 0.3.0 — 26/12/2026
+- **Lire : l'appareil photo s'ouvre tout seul et lit en continu.** Plus de photo à prendre. Lampe si le téléphone la propose,
+  mise au point continue, vibration à la lecture, « Lire un autre code ». Une image enregistrée se lit toujours.
+- Si l'appareil photo est refusé ou absent, un message clair et le bouton photo prennent le relais.
+- L'hôte Android doit accorder la caméra à la page (`onPermissionRequest`) ; `H.lecteur(image, direct)` reçoit un second
+  paramètre pour la lecture rapide. L'écran expose `lire()`, `faire()` et `fermer()`.
+
 ## 0.2.0 — 22 décembre 2026
 - **Fiches contacts** (onglet Fiches) : une personne ou une société, téléphones et mails étiquetés (« Standard »,
   « Pierre DUPONT »), adresses (siège, succursale…), sites, société (SIREN, SIRET, TVA calculée, forme, effectif,

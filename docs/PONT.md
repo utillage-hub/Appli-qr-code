@@ -11,7 +11,7 @@ const ecran = Codes.monter(element, {
   ouvrir: adresse => …,                             // http, tel, mailto, geo
   ouvrirRef: texte => …,                            // « utillage:… » lu : ouvrir la fiche
   imprimer: (octetsPng, { L, H }) => …,             // fait apparaître le bouton Imprimer
-  lecteur: CodesLecteur.lire,                       // image → { texte, format } ou null
+  lecteur: (image, direct) => direct ? CodesLecteur.direct(image) : CodesLecteur.lire(image), // → { texte, format } ou null ; direct = une image de la caméra
   ocr: Codes.lecteurTexte('ocr/'),                  // image → texte (fiches : capture d'écran) ; dossier = dist/ocr
   lireWeb: (url, { suivre }) => Promise<{ ok, url, texte, message }>,   // facultatif : lire une page sans le blocage entre sites
   ajouterContact: fiche => message                  // facultatif : « Nouveau contact » de l'appli Contacts
